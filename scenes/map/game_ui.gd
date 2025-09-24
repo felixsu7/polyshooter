@@ -15,6 +15,10 @@ func update_player_healthbar(max_health: int, health: int) -> void:
 
 func toggle_lost_screen(state: bool) -> void:
 	lost_screen.visible = state
+	player_healthbar.visible = !state
+	coins_label.visible = !state
+	experience_bar.visible = !state
+	level_label.visible = !state
 
 
 func update_player_expbar(max_exp: int, exp: int) -> void:

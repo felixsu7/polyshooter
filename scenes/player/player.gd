@@ -7,26 +7,23 @@ signal shoot_bullet(pos: Vector2, rotation: float, type: Bullet.Type)
 @export var dash_curve_duration: float
 
 var dash_curve_x: float
-var rotation_lock: bool
 
 @onready var dash_curve_duration_inverse = 1 / dash_curve_duration
 
 @onready var barrel: Marker2D = $Barrel
 @onready var shoot_cooldown: Timer = $ShootCooldown
-@onready var collision_shape: CollisionPolygon2D = $CollisionShape2D
+@onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var invulnerability_period: Timer = $InvulnerabilityPeriod
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var before_actual_death_timer: Timer = $BeforeActualDeathTimer
+@onready var barrel_indicator: Sprite2D = $BarrelIndicator
 
 
 func _physics_process(delta: float) -> void:
-	# FIXME if cursor is on the player, weird movements happens
-	# second condition seems to kinda fix this
-	if not rotation_lock and (global_position - get_global_mouse_position()).length() > 15:
-		rotation = Utils.lerped_look_at(
-			global_position, rotation, get_global_mouse_position(), 0.25
-		)
+	if not before_actual_death_timer.is_stopped():
+		return
 
-	var control_direction = (
+	var control_direction := (
 		Input.get_vector("move_left", "move_right", "move_up", "move_down").normalized()
 	)
 
@@ -35,21 +32,46 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("dash") and dash_curve_x == 0.0:
 		dash_curve_x += delta * dash_curve_duration_inverse
-		rotation_lock = true
 
 	var dash_velocity = 1.0 + dash_curve.sample(dash_curve_x * dash_curve_duration)
 
 	if dash_curve_x >= dash_curve.max_value:
 		dash_curve_x = 0.0
-		rotation_lock = false
 
 	velocity = movement_speed * control_direction * delta
 	velocity *= dash_velocity
 	move_and_slide()
 
+	rotate_barrel(get_global_mouse_position())
+
 	if Input.is_action_pressed("shoot_bullet") and shoot_cooldown.is_stopped():
-		shoot_bullet.emit(barrel.global_position, rotation, Bullet.Type.NORMAL)
+		shoot_bullet.emit(barrel.global_position, barrel.position.angle(), Bullet.Type.NORMAL)
 		shoot_cooldown.start()
+
+	if not invulnerability_period.is_stopped():
+		animated_sprite.play("hurt")
+		return
+
+	if control_direction.is_zero_approx():
+		animated_sprite.play("idle")
+	else:
+		if dash_curve_x != 0.0:
+			animated_sprite.play("run")
+		else:
+			animated_sprite.play("walk")
+
+		if control_direction.x != 0.0:
+			if control_direction.x < 0.0:
+				animated_sprite.flip_h = true
+			else:
+				animated_sprite.flip_h = false
+
+
+func rotate_barrel(pointing_to: Vector2) -> void:
+	var target_position := barrel.global_position.direction_to(pointing_to) * 10
+	barrel.position.x = lerp(barrel.position.x, target_position.x, 0.3)
+	barrel.position.y = lerp(barrel.position.y, target_position.y, 0.3)
+	barrel_indicator.position = barrel.position
 
 
 func _on_damage_dealt(info: Damage.Info) -> void:
@@ -58,12 +80,21 @@ func _on_damage_dealt(info: Damage.Info) -> void:
 
 	super(info)
 
-	if info.target != self:
+
+func _on_damage_taken(amount: int, original: Damage.Info) -> void:
+	if original.target != self:
 		return
 
 	invulnerability_period.start()
-	sprite.self_modulate.a = 0.5
+	animated_sprite.self_modulate.a = 0.5
 
 
 func _on_invulnerability_period_timeout() -> void:
-	sprite.self_modulate.a = 1.0
+	animated_sprite.self_modulate.a = 1.0
+
+
+func die(from: Damage.Info) -> void:
+	animated_sprite.play("death")
+	before_actual_death_timer.start()
+	await before_actual_death_timer.timeout
+	super(from)

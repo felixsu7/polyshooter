@@ -7,11 +7,13 @@ extends CharacterBody2D
 @export var movement_speed: int
 
 var health: int
+var currently_dying: bool
 
 
 func _ready() -> void:
 	health = max_health
 	Damage.damage_dealt.connect(_on_damage_dealt)
+	Damage.damage_taken.connect(_on_damage_taken)
 
 
 func calculate_damage(info: Damage.Info) -> int:
@@ -28,6 +30,10 @@ func _on_damage_dealt(info: Damage.Info) -> void:
 
 	if health <= 0:
 		die(info)
+
+
+func _on_damage_taken(amount: int, original: Damage.Info) -> void:
+	pass
 
 
 func die(from: Damage.Info) -> void:

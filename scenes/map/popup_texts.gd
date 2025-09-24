@@ -1,6 +1,6 @@
 extends Node
 
-const DamagePopup: PackedScene = preload("res://scenes/map/damage_popup.tscn")
+const TextPopup: PackedScene = preload("res://scenes/map/text_popup.tscn")
 
 @onready var player: Player = $"../Player"
 
@@ -10,7 +10,8 @@ func _ready() -> void:
 
 
 func summon_damage_popup(pos: Vector2, amount: int) -> void:
-	var popup: Node2D = DamagePopup.instantiate()
+	var popup: Node2D = TextPopup.instantiate()
+	# FIXME ???
 	popup.get_node("Label").text = "-" + str(amount)
 	popup.global_position = pos
 	add_child(popup)
