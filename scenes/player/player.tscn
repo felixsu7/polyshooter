@@ -1,0 +1,50 @@
+[gd_scene load_steps=5 format=3 uid="uid://deard4bptdqcb"]
+
+[ext_resource type="Script" uid="uid://g3ft64ik8xqn" path="res://scenes/player/player.gd" id="1_8afob"]
+[ext_resource type="Texture2D" uid="uid://01nxlf5e0xqd" path="res://assets/white_triangle.png" id="2_dovo2"]
+[ext_resource type="Texture2D" uid="uid://dcp3kvp780ywc" path="res://assets/white_circle.png" id="3_gmlin"]
+
+[sub_resource type="Curve" id="Curve_8afob"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(1e-05, 0), -200000.0, 150.352, 1, 1, Vector2(0.013312116, 2), -3.0747168, -1.8854464, 0, 1, Vector2(0.9874082, 0.16339397), -6.1390357, 0.0, 0, 0]
+point_count = 3
+
+[node name="Player" type="CharacterBody2D"]
+collision_mask = 2
+input_pickable = true
+motion_mode = 1
+script = ExtResource("1_8afob")
+dash_curve = SubResource("Curve_8afob")
+dash_curve_duration = 0.1
+max_health = 10
+attack_stat = 1
+movement_speed = 7500
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5707964
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("2_dovo2")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(6.7, 0, -6.64, 7.7, -6.64, -7.7)
+
+[node name="BarrelIndicator" type="Sprite2D" parent="."]
+self_modulate = Color(1, 0, 0, 0.49803922)
+z_index = 5
+position = Vector2(10, -5.9604645e-08)
+rotation = 0.7853982
+scale = Vector2(0.008, 0.008)
+texture = ExtResource("3_gmlin")
+
+[node name="Barrel" type="Marker2D" parent="."]
+position = Vector2(10, 0)
+
+[node name="ShootCooldown" type="Timer" parent="."]
+wait_time = 0.4
+one_shot = true
+
+[node name="InvulnerabilityPeriod" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="timeout" from="InvulnerabilityPeriod" to="." method="_on_invulnerability_period_timeout"]

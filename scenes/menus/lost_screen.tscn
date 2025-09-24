@@ -1,0 +1,105 @@
+[gd_scene load_steps=6 format=3 uid="uid://bxb4l3rfl03we"]
+
+[ext_resource type="FontFile" uid="uid://cfd5fksrv8gy0" path="res://assets/monogram.ttf" id="1_apb20"]
+[ext_resource type="Script" uid="uid://1tcamutrm6n4" path="res://scenes/menus/try_again_button.gd" id="2_i31bn"]
+[ext_resource type="Script" uid="uid://bgw60a8rkrpj4" path="res://scenes/menus/return_main_menu_button.gd" id="3_7rqst"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_vg8xf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apb20"]
+bg_color = Color(0.26711738, 0.26711738, 0.26711738, 0.5)
+
+[node name="LostScreen" type="AspectRatioContainer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="Control"]
+self_modulate = Color(0.13335153, 0.13335153, 0.13335153, 0.4)
+z_index = 99
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CanvasTexture_vg8xf")
+
+[node name="Label" type="Label" parent="Control"]
+z_index = 100
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -253.0
+offset_top = -238.0
+offset_right = 253.0
+offset_bottom = -119.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(18.892, 18.892, 18.892, 1)
+theme_override_fonts/font = ExtResource("1_apb20")
+theme_override_font_sizes/font_size = 150
+text = "You Lost!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TryAgainButton" type="Button" parent="Control"]
+z_index = 100
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -206.5
+offset_top = -84.0
+offset_right = 206.5
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_apb20")
+theme_override_font_sizes/font_size = 120
+theme_override_styles/normal = SubResource("StyleBoxFlat_apb20")
+text = "Try Again
+"
+script = ExtResource("2_i31bn")
+
+[node name="ReturnMainMenuButton" type="Button" parent="Control"]
+z_index = 100
+texture_filter = 1
+layout_mode = 1
+offset_left = -206.5
+offset_top = 58.0
+offset_right = 206.5
+offset_bottom = 256.0
+theme_override_fonts/font = ExtResource("1_apb20")
+theme_override_font_sizes/font_size = 120
+theme_override_styles/normal = SubResource("StyleBoxFlat_apb20")
+text = "Return to 
+Main Menu"
+script = ExtResource("3_7rqst")
+
+[connection signal="pressed" from="Control/TryAgainButton" to="Control/TryAgainButton" method="_on_pressed"]
+[connection signal="pressed" from="Control/ReturnMainMenuButton" to="Control/ReturnMainMenuButton" method="_on_pressed"]

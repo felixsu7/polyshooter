@@ -1,0 +1,104 @@
+[gd_scene load_steps=13 format=4 uid="uid://cey3c7kxxswh6"]
+
+[ext_resource type="Script" uid="uid://bi4ihup1rpfal" path="res://scenes/map/map.gd" id="1_fcby6"]
+[ext_resource type="PackedScene" uid="uid://deard4bptdqcb" path="res://scenes/player/player.tscn" id="1_sxf4j"]
+[ext_resource type="Script" uid="uid://yswexubvrpvu" path="res://scenes/map/bullets.gd" id="2_a2pkv"]
+[ext_resource type="Script" uid="uid://cuo47ch10hm6k" path="res://scenes/map/player_data.gd" id="2_vvrx0"]
+[ext_resource type="Script" uid="uid://digeas01f2rt3" path="res://scenes/map/ememies.gd" id="3_a2pkv"]
+[ext_resource type="Texture2D" uid="uid://dav4pllu5rx5t" path="res://assets/white_square.png" id="5_fcby6"]
+[ext_resource type="Script" uid="uid://j3rb317eafk8" path="res://scenes/map/popup_texts.gd" id="6_jcaow"]
+[ext_resource type="PackedScene" uid="uid://ck20unmv2qqt8" path="res://scenes/map/game_ui.tscn" id="8_sqgf4"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fcby6"]
+texture = ExtResource("5_fcby6")
+0:0/next_alternative_id = 4
+0:0/0 = 0
+0:0/0/modulate = Color(0.81960785, 0.81960785, 0.81960785, 1)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_04w0f"]
+physics_layer_0/collision_layer = 3
+sources/2 = SubResource("TileSetAtlasSource_fcby6")
+
+[sub_resource type="Curve2D" id="Curve2D_ph54e"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -492.99805, -239.99805, 0, 0, 0, 0, 530, -239.99805, 0, 0, 0, 0, 530, 271, 0, 0, 0, 0, -495, 271.99805, 0, 0, 0, 0, -492.99805, -239.99805)
+}
+point_count = 5
+
+[sub_resource type="Environment" id="Environment_ph54e"]
+background_mode = 3
+tonemap_mode = 1
+tonemap_white = 1.5
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.4
+glow_hdr_threshold = 0.0
+
+[node name="Map" type="Node"]
+script = ExtResource("1_fcby6")
+
+[node name="GameUI" parent="." instance=ExtResource("8_sqgf4")]
+
+[node name="PlayerData" type="Node" parent="."]
+script = ExtResource("2_vvrx0")
+
+[node name="Player" parent="." instance=ExtResource("1_sxf4j")]
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player"]
+remote_path = NodePath("../../Camera2D")
+update_rotation = false
+update_scale = false
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+position = Vector2(2, 0)
+tile_map_data = PackedByteArray("AADg/wAAAgAAAAAAAAAAAPD/AgAAAAAAAADg//D/AgAAAAAAAADg//H/AgAAAAAAAADg//L/AgAAAAAAAADg//P/AgAAAAAAAADg//T/AgAAAAAAAADg//X/AgAAAAAAAADg//b/AgAAAAAAAADg//f/AgAAAAAAAADg//j/AgAAAAAAAADg//n/AgAAAAAAAADg//r/AgAAAAAAAADg//v/AgAAAAAAAADg//z/AgAAAAAAAADg//3/AgAAAAAAAADg//7/AgAAAAAAAADg////AgAAAAAAAADg/wEAAgAAAAAAAADg/wIAAgAAAAAAAADg/wMAAgAAAAAAAADg/wQAAgAAAAAAAADg/wUAAgAAAAAAAADg/wYAAgAAAAAAAADg/wcAAgAAAAAAAADg/wgAAgAAAAAAAADg/wkAAgAAAAAAAADg/woAAgAAAAAAAADg/wsAAgAAAAAAAADg/wwAAgAAAAAAAADg/w0AAgAAAAAAAADg/w4AAgAAAAAAAADg/w8AAgAAAAAAAADg/xAAAgAAAAAAAADg/xEAAgAAAAAAAADh//D/AgAAAAAAAADh/xEAAgAAAAAAAADi//D/AgAAAAAAAADi/xEAAgAAAAAAAADj//D/AgAAAAAAAADj/xEAAgAAAAAAAADk//D/AgAAAAAAAADk/xEAAgAAAAAAAADl//D/AgAAAAAAAADl/xEAAgAAAAAAAADm//D/AgAAAAAAAADm/xEAAgAAAAAAAADn//D/AgAAAAAAAADn/xEAAgAAAAAAAADo//D/AgAAAAAAAADo/xEAAgAAAAAAAADp//D/AgAAAAAAAADp/xEAAgAAAAAAAADq//D/AgAAAAAAAADq/xEAAgAAAAAAAADr//D/AgAAAAAAAADr/xEAAgAAAAAAAADs//D/AgAAAAAAAADs/xEAAgAAAAAAAADt//D/AgAAAAAAAADt/xEAAgAAAAAAAADu//D/AgAAAAAAAADu/xEAAgAAAAAAAADv//D/AgAAAAAAAADv/xEAAgAAAAAAAADw//D/AgAAAAAAAADw/xEAAgAAAAAAAADx//D/AgAAAAAAAADx/xEAAgAAAAAAAADy//D/AgAAAAAAAADy/xEAAgAAAAAAAADz//D/AgAAAAAAAADz/xEAAgAAAAAAAAD0//D/AgAAAAAAAAD0/xEAAgAAAAAAAAD1//D/AgAAAAAAAAD1/xEAAgAAAAAAAAD2//D/AgAAAAAAAAD2/xEAAgAAAAAAAAD3//D/AgAAAAAAAAD3/xEAAgAAAAAAAAD4//D/AgAAAAAAAAD4/xEAAgAAAAAAAAD5//D/AgAAAAAAAAD5/xEAAgAAAAAAAAD6//D/AgAAAAAAAAD6/xEAAgAAAAAAAAD7//D/AgAAAAAAAAD7/xEAAgAAAAAAAAD8//D/AgAAAAAAAAD8/xEAAgAAAAAAAAD9//D/AgAAAAAAAAD9/xEAAgAAAAAAAAD+//D/AgAAAAAAAAD+/xEAAgAAAAAAAAD///D/AgAAAAAAAAD//xEAAgAAAAAAAAAAABEAAgAAAAAAAAABAPD/AgAAAAAAAAABABEAAgAAAAAAAAACAPD/AgAAAAAAAAACABEAAgAAAAAAAAADAPD/AgAAAAAAAAADABEAAgAAAAAAAAAEAPD/AgAAAAAAAAAEABEAAgAAAAAAAAAFAPD/AgAAAAAAAAAFABEAAgAAAAAAAAAGAPD/AgAAAAAAAAAGABEAAgAAAAAAAAAHAPD/AgAAAAAAAAAHABEAAgAAAAAAAAAIAPD/AgAAAAAAAAAIABEAAgAAAAAAAAAJAPD/AgAAAAAAAAAJABEAAgAAAAAAAAAKAPD/AgAAAAAAAAAKABEAAgAAAAAAAAALAPD/AgAAAAAAAAALABEAAgAAAAAAAAAMAPD/AgAAAAAAAAAMABEAAgAAAAAAAAANAPD/AgAAAAAAAAANABEAAgAAAAAAAAAOAPD/AgAAAAAAAAAOABEAAgAAAAAAAAAPAPD/AgAAAAAAAAAPABEAAgAAAAAAAAAQAPD/AgAAAAAAAAAQABEAAgAAAAAAAAARAPD/AgAAAAAAAAARABEAAgAAAAAAAAASAPD/AgAAAAAAAAASABEAAgAAAAAAAAATAPD/AgAAAAAAAAATABEAAgAAAAAAAAAUAPD/AgAAAAAAAAAUABEAAgAAAAAAAAAVAPD/AgAAAAAAAAAVABEAAgAAAAAAAAAWAPD/AgAAAAAAAAAWABEAAgAAAAAAAAAXAPD/AgAAAAAAAAAXABEAAgAAAAAAAAAYAPD/AgAAAAAAAAAYABEAAgAAAAAAAAAZAPD/AgAAAAAAAAAZABEAAgAAAAAAAAAaAPD/AgAAAAAAAAAaABEAAgAAAAAAAAAbAPD/AgAAAAAAAAAbABEAAgAAAAAAAAAcAPD/AgAAAAAAAAAcABEAAgAAAAAAAAAdAPD/AgAAAAAAAAAdABEAAgAAAAAAAAAeAPD/AgAAAAAAAAAeABEAAgAAAAAAAAAfAPD/AgAAAAAAAAAfABEAAgAAAAAAAAAgAPD/AgAAAAAAAAAgABEAAgAAAAAAAAAhAPD/AgAAAAAAAAAhAPH/AgAAAAAAAAAhAPL/AgAAAAAAAAAhAPP/AgAAAAAAAAAhAPT/AgAAAAAAAAAhAPX/AgAAAAAAAAAhAPb/AgAAAAAAAAAhAPf/AgAAAAAAAAAhAPj/AgAAAAAAAAAhAPn/AgAAAAAAAAAhAPr/AgAAAAAAAAAhAPv/AgAAAAAAAAAhAPz/AgAAAAAAAAAhAP3/AgAAAAAAAAAhAP7/AgAAAAAAAAAhAP//AgAAAAAAAAAhAAAAAgAAAAAAAAAhAAEAAgAAAAAAAAAhAAIAAgAAAAAAAAAhAAMAAgAAAAAAAAAhAAQAAgAAAAAAAAAhAAUAAgAAAAAAAAAhAAYAAgAAAAAAAAAhAAcAAgAAAAAAAAAhAAgAAgAAAAAAAAAhAAkAAgAAAAAAAAAhAAoAAgAAAAAAAAAhAAsAAgAAAAAAAAAhAAwAAgAAAAAAAAAhAA0AAgAAAAAAAAAhAA4AAgAAAAAAAAAhAA8AAgAAAAAAAAAhABAAAgAAAAAAAAAhABEAAgAAAAAAAAA=")
+tile_set = SubResource("TileSet_04w0f")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(4, 4)
+position_smoothing_enabled = true
+
+[node name="CameraShakeTimer" type="Timer" parent="Camera2D"]
+wait_time = 0.5
+one_shot = true
+
+[node name="Bullets" type="Node" parent="."]
+script = ExtResource("2_a2pkv")
+
+[node name="Ememies" type="Node" parent="."]
+script = ExtResource("3_a2pkv")
+default_max_health = 5
+default_speed = 500.0
+default_scale = 1.0
+default_damage = 1
+default_max_health_max_multiplier = 3.0
+default_speed_max_multiplier = 5.0
+default_scale_max_multiplier = 3.0
+default_damage_max_multiplier = 2.5
+
+[node name="SpawnTimer" type="Timer" parent="Ememies"]
+wait_time = 5.0
+autostart = true
+
+[node name="MobSpawner" type="Path2D" parent="Ememies"]
+position = Vector2(0.5170593, 0.46862793)
+scale = Vector2(0.9990244, 1.0019608)
+curve = SubResource("Curve2D_ph54e")
+
+[node name="MobSpawnLocation" type="PathFollow2D" parent="Ememies/MobSpawner"]
+position = Vector2(-492.99805, -239.99805)
+
+[node name="PopupTexts" type="Node" parent="."]
+script = ExtResource("6_jcaow")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ph54e")
+
+[connection signal="coins_changed" from="PlayerData" to="PlayerData" method="_on_coins_changed"]
+[connection signal="experience_changed" from="PlayerData" to="PlayerData" method="_on_experience_changed"]
+[connection signal="level_changed" from="PlayerData" to="PlayerData" method="_on_level_changed"]
+[connection signal="shoot_bullet" from="Player" to="Bullets" method="_on_player_shoot_bullet"]
+[connection signal="timeout" from="Camera2D/CameraShakeTimer" to="." method="_on_camera_shake_timer_timeout"]
+[connection signal="child_entered_tree" from="Ememies" to="Ememies" method="_on_child_entered_tree"]
+[connection signal="timeout" from="Ememies/SpawnTimer" to="Ememies" method="_on_spawn_timer_timeout"]

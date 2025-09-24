@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3 uid="uid://c1ftt8ntinl8y"]
+
+[ext_resource type="FontFile" uid="uid://cfd5fksrv8gy0" path="res://assets/monogram.ttf" id="1_xqga4"]
+[ext_resource type="Script" uid="uid://d30ksfgfir43k" path="res://scenes/menus/start_button.gd" id="2_ovrgc"]
+
+[node name="MainMenu" type="AspectRatioContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 1
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.27083334
+anchor_top = 0.4699074
+anchor_right = 0.7291667
+anchor_bottom = 0.6486111
+offset_top = -221.75
+offset_bottom = -319.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_xqga4")
+theme_override_font_sizes/font_size = 120
+text = "Polyshooter"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="StartButton" type="Button" parent="Control/Label"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.035353534
+anchor_top = 1.8342105
+anchor_right = 0.9474747
+anchor_bottom = 3.9598582
+offset_bottom = -3.0517578e-05
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_xqga4")
+theme_override_font_sizes/font_size = 120
+text = "Start"
+script = ExtResource("2_ovrgc")
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Control/Label/StartButton" to="Control/Label/StartButton" method="_on_pressed"]
