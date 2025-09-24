@@ -1,6 +1,6 @@
 extends Node
 
-@onready var BulletScene: PackedScene = preload("res://scenes/bullet/bullet.tscn")
+const BulletScene = preload("res://scenes/bullet/bullet.tscn")
 @onready var player: Player = $"../Player"
 
 

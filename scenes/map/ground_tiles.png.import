@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnpbckgiyncvr"
-path="res://.godot/imported/idle.png-600a6709c1a21ab5f528af7b11a02560.ctex"
+uid="uid://lcb4wubx6v41"
+path="res://.godot/imported/ground_tiles.png-5b9c39aaafadeb51ffc3a1dd29585d46.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/idle.png"
-dest_files=["res://.godot/imported/idle.png-600a6709c1a21ab5f528af7b11a02560.ctex"]
+source_file="res://scenes/map/ground_tiles.png"
+dest_files=["res://.godot/imported/ground_tiles.png-5b9c39aaafadeb51ffc3a1dd29585d46.ctex"]
 
 [params]
 

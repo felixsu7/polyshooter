@@ -1,6 +1,6 @@
 extends Node
 
-const TextPopup: PackedScene = preload("res://scenes/map/text_popup.tscn")
+const TextPopup: PackedScene = preload("res://scenes/map/ui/text_popup.tscn")
 
 @onready var player: Player = $"../Player"
 

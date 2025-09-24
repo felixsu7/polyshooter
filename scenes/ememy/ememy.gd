@@ -1,4 +1,4 @@
-class_name Ememy
+class_name EmemySlime
 extends LivingCharacter
 
 var direction: Vector2
@@ -25,7 +25,9 @@ func _physics_process(delta: float) -> void:
 func _on_ai_update(player_pos: Vector2) -> void:
 	if not before_active_timer.is_stopped() or currently_dying:
 		return
+
 	direction = global_position.direction_to(player_pos)
+
 	if direction.x < 0:
 		animated_sprite.flip_h = true
 	else:
@@ -35,6 +37,7 @@ func _on_ai_update(player_pos: Vector2) -> void:
 func _on_collision_recheck_timer_timeout() -> void:
 	if not before_active_timer.is_stopped() or currently_dying:
 		return
+
 	if area.has_overlapping_bodies():
 		for body in area.get_overlapping_bodies():
 			if body is Player:
@@ -57,10 +60,10 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 
 func _on_damage_taken(amount: int, original: Damage.Info) -> void:
-	if self != original.target:
+	if self != original.target or currently_dying:
 		return
 
-	if not hurt_timer.is_stopped() or currently_dying:
+	if not hurt_timer.is_stopped():
 		return
 
 	hurt_timer.start()

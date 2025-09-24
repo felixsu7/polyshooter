@@ -12,14 +12,21 @@ var experience: int
 var level: int = 1
 
 @onready var game_ui: GameUI = $"../GameUI"
+@onready var camera: Camera2D = $"../Camera2D"
 
 
 func _ready() -> void:
 	Damage.character_died.connect(_on_character_died)
+	Damage.damage_taken.connect(_on_damage_taken)
+
+
+func _on_damage_taken(amount: int, original: Damage.Info) -> void:
+	if original.target is Player and original.target.health <= 0:
+		camera.shake(50, 0.5)
 
 
 func _on_character_died(who: LivingCharacter, from: Damage.Info):
-	if who is Ememy:
+	if who.is_in_group("ememy"):
 		ememy_died(who, from)
 	if who is Player:
 		game_ui.toggle_lost_screen(true)

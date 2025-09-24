@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cx11ns1o21qyw"
-path="res://.godot/imported/walk.png-26b92807d9bb7f8ce900b46c9455a10c.ctex"
+uid="uid://6drlesvjetko"
+path="res://.godot/imported/slime_purple.png-26ff80060db4d6ea2e3c51dcd3ae55e4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/walk.png"
-dest_files=["res://.godot/imported/walk.png-26b92807d9bb7f8ce900b46c9455a10c.ctex"]
+source_file="res://scenes/ememy/slime_purple.png"
+dest_files=["res://.godot/imported/slime_purple.png-26ff80060db4d6ea2e3c51dcd3ae55e4.ctex"]
 
 [params]
 

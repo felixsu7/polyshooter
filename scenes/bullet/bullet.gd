@@ -17,7 +17,7 @@ func _physics_process(delta: float) -> void:
 	position += Vector2.from_angle(rotation) * speed * delta
 	if has_overlapping_areas():
 		for area in get_overlapping_areas():
-			if area.owner is Ememy:
+			if area.owner.is_in_group("ememy"):
 				var info := Damage.Info.new()
 				info.amount = damage_amount
 				info.dealer = shooter

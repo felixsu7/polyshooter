@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcp3kvp780ywc"
-path="res://.godot/imported/white_circle.png-da62376410baf382b189233f4247bbda.ctex"
+uid="uid://cb7b6f66l5trr"
+path="res://.godot/imported/right_triangle.png-ef51ac3a6087189ef4aceaede5cf433c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/white_circle.png"
-dest_files=["res://.godot/imported/white_circle.png-da62376410baf382b189233f4247bbda.ctex"]
+source_file="res://scenes/player/right_triangle.png"
+dest_files=["res://.godot/imported/right_triangle.png-ef51ac3a6087189ef4aceaede5cf433c.ctex"]
 
 [params]
 

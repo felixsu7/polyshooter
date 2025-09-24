@@ -1,7 +1,7 @@
-[gd_scene load_steps=21 format=3 uid="uid://bnppmy2mom0w3"]
+[gd_scene load_steps=22 format=3 uid="uid://bnppmy2mom0w3"]
 
 [ext_resource type="Script" uid="uid://cigk5nkwnqsal" path="res://scenes/ememy/ememy.gd" id="1_c3f87"]
-[ext_resource type="Texture2D" uid="uid://6drlesvjetko" path="res://assets/slime_purple.png" id="2_t46rm"]
+[ext_resource type="Texture2D" uid="uid://6drlesvjetko" path="res://scenes/ememy/slime_purple.png" id="2_t46rm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t46rm"]
 atlas = ExtResource("2_t46rm")
@@ -141,8 +141,11 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8negd"]
 size = Vector2(14, 11.75)
 
-[node name="Ememy" type="CharacterBody2D"]
-collision_layer = 2
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t46rm"]
+size = Vector2(6, 4)
+
+[node name="Ememy" type="CharacterBody2D" groups=["ememy"]]
+collision_layer = 4
 motion_mode = 1
 script = ExtResource("1_c3f87")
 
@@ -153,7 +156,8 @@ animation = &"hurt"
 autoplay = "spawn"
 
 [node name="Area2D" type="Area2D" parent="."]
-collision_layer = 2
+collision_layer = 4
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(0, 2.3500001)
@@ -175,6 +179,10 @@ one_shot = true
 [node name="BeforeActualDeathTimer" type="Timer" parent="."]
 wait_time = 2.0
 one_shot = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_t46rm")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="timeout" from="CollisionRecheckTimer" to="." method="_on_collision_recheck_timer_timeout"]

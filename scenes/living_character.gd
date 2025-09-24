@@ -24,6 +24,9 @@ func _on_damage_dealt(info: Damage.Info) -> void:
 	if info.target != self:
 		return
 
+	if currently_dying:
+		return
+
 	var calculated_damage = calculate_damage(info)
 	health -= calculated_damage
 	Damage.damage_taken.emit(calculated_damage, info)

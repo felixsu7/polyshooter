@@ -2,7 +2,7 @@ extends Node
 
 signal ai_process(player_pos: Vector2)
 
-const EmemyScene := preload("res://scenes/ememy/ememy.tscn")
+const EmemySlimeScene := preload("res://scenes/ememy/ememy.tscn")
 
 @export var default_max_health: int
 @export var default_speed: float
@@ -23,12 +23,12 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_child_entered_tree(node: Node) -> void:
-	if node is Ememy:
+	if node.is_in_group("ememy"):
 		ai_process.connect(node._on_ai_update)
 
 
 func _on_spawn_timer_timeout() -> void:
-	var ememy: Ememy = EmemyScene.instantiate() as Ememy
+	var ememy := EmemySlimeScene.instantiate() as EmemySlime
 	mob_spawn_location.progress_ratio = randf()
 
 	ememy.position = mob_spawn_location.global_position

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://01nxlf5e0xqd"
-path="res://.godot/imported/white_triangle.png-f918003c17cabab3f2eebf346ab5c534.ctex"
+uid="uid://do64ms4ljabg"
+path="res://.godot/imported/death.png-9fcccab4342e112291511e5a8945edff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/white_triangle.png"
-dest_files=["res://.godot/imported/white_triangle.png-f918003c17cabab3f2eebf346ab5c534.ctex"]
+source_file="res://scenes/player/death.png"
+dest_files=["res://.godot/imported/death.png-9fcccab4342e112291511e5a8945edff.ctex"]
 
 [params]
 

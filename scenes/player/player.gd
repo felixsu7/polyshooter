@@ -72,6 +72,9 @@ func rotate_barrel(pointing_to: Vector2) -> void:
 	barrel.position.x = lerp(barrel.position.x, target_position.x, 0.3)
 	barrel.position.y = lerp(barrel.position.y, target_position.y, 0.3)
 	barrel_indicator.position = barrel.position
+	barrel_indicator.rotation = Utils.lerped_look_at(
+		barrel_indicator.global_position, barrel_indicator.rotation, pointing_to, 0.3
+	)
 
 
 func _on_damage_dealt(info: Damage.Info) -> void:
@@ -82,7 +85,7 @@ func _on_damage_dealt(info: Damage.Info) -> void:
 
 
 func _on_damage_taken(amount: int, original: Damage.Info) -> void:
-	if original.target != self:
+	if original.target != self or currently_dying:
 		return
 
 	invulnerability_period.start()
@@ -94,7 +97,19 @@ func _on_invulnerability_period_timeout() -> void:
 
 
 func die(from: Damage.Info) -> void:
+	if currently_dying:
+		return
+
+	currently_dying = true
 	animated_sprite.play("death")
 	before_actual_death_timer.start()
 	await before_actual_death_timer.timeout
 	super(from)
+
+
+func _on_mouse_entered() -> void:
+	barrel_indicator.visible = false
+
+
+func _on_mouse_exited() -> void:
+	barrel_indicator.visible = true
