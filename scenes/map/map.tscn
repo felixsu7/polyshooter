@@ -1,14 +1,23 @@
-[gd_scene load_steps=14 format=4 uid="uid://cey3c7kxxswh6"]
+[gd_scene load_steps=20 format=4 uid="uid://cey3c7kxxswh6"]
 
 [ext_resource type="Script" uid="uid://bi4ihup1rpfal" path="res://scenes/map/map.gd" id="1_fcby6"]
 [ext_resource type="PackedScene" uid="uid://deard4bptdqcb" path="res://scenes/player/player.tscn" id="1_sxf4j"]
 [ext_resource type="Script" uid="uid://yswexubvrpvu" path="res://scenes/map/bullets.gd" id="2_a2pkv"]
 [ext_resource type="Script" uid="uid://cuo47ch10hm6k" path="res://scenes/map/player_data.gd" id="2_vvrx0"]
 [ext_resource type="Script" uid="uid://digeas01f2rt3" path="res://scenes/map/ememies.gd" id="3_a2pkv"]
+[ext_resource type="Script" uid="uid://3fodkluid2m3" path="res://scenes/items/item.gd" id="4_mgs8m"]
+[ext_resource type="Script" uid="uid://b6gt3aeq548m7" path="res://scenes/items/inventory.gd" id="5_mrjnl"]
 [ext_resource type="Texture2D" uid="uid://lcb4wubx6v41" path="res://scenes/map/ground_tiles.png" id="5_vvrx0"]
 [ext_resource type="Script" uid="uid://j3rb317eafk8" path="res://scenes/map/ui/popup_texts.gd" id="6_jcaow"]
 [ext_resource type="Script" uid="uid://b1kop645sj582" path="res://scenes/map/camera_2d.gd" id="6_vvrx0"]
 [ext_resource type="PackedScene" uid="uid://ck20unmv2qqt8" path="res://scenes/map/ui/game_ui.tscn" id="8_sqgf4"]
+[ext_resource type="PackedScene" uid="uid://dn0wt01f478l1" path="res://scenes/items/item_pickup.tscn" id="10_b56te"]
+[ext_resource type="Script" uid="uid://cyckvjo41dy8n" path="res://scenes/map/pickups.gd" id="10_x2kg6"]
+[ext_resource type="Resource" uid="uid://c7yiv8jbkdv2p" path="res://scenes/items/consumables/grape.tres" id="11_x2kg6"]
+
+[sub_resource type="Resource" id="Resource_rqo2c"]
+script = ExtResource("5_mrjnl")
+metadata/_custom_type_script = "uid://b6gt3aeq548m7"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f17u5"]
 texture = ExtResource("5_vvrx0")
@@ -78,6 +87,7 @@ camera_shake_strength_scaler = 10.0
 
 [node name="PlayerData" type="Node" parent="."]
 script = ExtResource("2_vvrx0")
+inventory = SubResource("Resource_rqo2c")
 
 [node name="Player" parent="." instance=ExtResource("1_sxf4j")]
 z_index = 1
@@ -93,7 +103,6 @@ tile_map_data = PackedByteArray("AADg/wAAAAAEAAAAAAAAAPD/AAAEAAAAAADg//D/AAAEAAA
 tile_set = SubResource("TileSet_04w0f")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(4, 4)
 position_smoothing_enabled = true
 editor_draw_limits = true
 script = ExtResource("6_vvrx0")
@@ -113,6 +122,7 @@ default_scale_max_multiplier = 3.0
 default_damage_max_multiplier = 2.5
 
 [node name="SpawnTimer" type="Timer" parent="Ememies"]
+wait_time = 5.0
 autostart = true
 
 [node name="MobSpawner" type="Path2D" parent="Ememies"]
@@ -126,6 +136,13 @@ position = Vector2(-492.99805, -239.99805)
 [node name="PopupTexts" type="Node" parent="."]
 script = ExtResource("6_jcaow")
 
+[node name="Pickups" type="Node" parent="."]
+script = ExtResource("10_x2kg6")
+
+[node name="ItemPickup" parent="Pickups" instance=ExtResource("10_b56te")]
+position = Vector2(61, 1)
+item = ExtResource("11_x2kg6")
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ph54e")
 
@@ -135,3 +152,5 @@ environment = SubResource("Environment_ph54e")
 [connection signal="shoot_bullet" from="Player" to="Bullets" method="_on_player_shoot_bullet"]
 [connection signal="child_entered_tree" from="Ememies" to="Ememies" method="_on_child_entered_tree"]
 [connection signal="timeout" from="Ememies/SpawnTimer" to="Ememies" method="_on_spawn_timer_timeout"]
+[connection signal="child_entered_tree" from="Pickups" to="Pickups" method="_on_child_entered_tree"]
+[connection signal="item_picked_up" from="Pickups" to="PlayerData" method="_on_pickups_item_picked_up"]

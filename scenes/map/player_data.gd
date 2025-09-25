@@ -5,6 +5,8 @@ signal coins_changed(old: int, new: int)
 signal experience_changed(old: int, new: int)
 signal level_changed(old: int, new: int)
 
+@export var inventory: Inventory
+
 var score: int
 var highest_score: int
 var coins: int
@@ -13,6 +15,7 @@ var level: int = 1
 
 @onready var game_ui: GameUI = $"../GameUI"
 @onready var camera: Camera2D = $"../Camera2D"
+@onready var player: Player = $"../Player"
 
 
 func _ready() -> void:
@@ -88,3 +91,8 @@ func _on_experience_changed(old: int, new: int) -> void:
 
 func _on_level_changed(old: int, new: int) -> void:
 	game_ui.update_level_label(new)
+
+
+func _on_pickups_item_picked_up(item: Item) -> void:
+	inventory.items.append(item)
+	game_ui.update_inventory(inventory, 0)

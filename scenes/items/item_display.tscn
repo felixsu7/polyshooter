@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://dkbk2d35ue1op"]
+
+[ext_resource type="Texture2D" uid="uid://b0jgedinemmdh" path="res://scenes/items/item_display.png" id="1_j54o7"]
+[ext_resource type="Script" uid="uid://fhorktkdupdh" path="res://scenes/items/item_display.gd" id="2_0b1vy"]
+
+[node name="ItemDisplay" type="TextureRect"]
+anchors_preset = -1
+anchor_right = 0.05625
+anchor_bottom = 0.1
+texture = ExtResource("1_j54o7")
+script = ExtResource("2_0b1vy")
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(9, 9)
