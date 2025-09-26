@@ -13,5 +13,8 @@ script = ExtResource("1_72j5x")
 shape = SubResource("RectangleShape2D_nc1ct")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+region_filter_clip_enabled = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

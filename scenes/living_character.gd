@@ -5,6 +5,7 @@ extends CharacterBody2D
 @export var attack_stat: int
 @export var defense_stat: int
 @export var movement_speed: int
+@export var inventory: Inventory
 
 var health: int
 var currently_dying: bool

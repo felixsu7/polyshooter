@@ -9,7 +9,6 @@ region = Rect2(32, 32, 16, 16)
 
 [resource]
 script = ExtResource("1_w5n4j")
-type = 2
 name = &"Grape"
 description = " A delicious grape, test item."
 texture = SubResource("AtlasTexture_axc0r")

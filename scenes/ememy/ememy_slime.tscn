@@ -145,9 +145,8 @@ size = Vector2(14, 11.75)
 collision_layer = 4
 motion_mode = 1
 script = ExtResource("1_c3f87")
-max_health = 10
+max_health = 50
 attack_stat = 1
-defense_stat = 1
 movement_speed = 500
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

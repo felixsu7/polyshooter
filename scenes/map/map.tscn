@@ -1,22 +1,20 @@
-[gd_scene load_steps=19 format=4 uid="uid://cey3c7kxxswh6"]
+[gd_scene load_steps=26 format=4 uid="uid://cey3c7kxxswh6"]
 
 [ext_resource type="PackedScene" uid="uid://deard4bptdqcb" path="res://scenes/player/player.tscn" id="1_sxf4j"]
 [ext_resource type="Script" uid="uid://yswexubvrpvu" path="res://scenes/map/bullets.gd" id="2_a2pkv"]
 [ext_resource type="Script" uid="uid://cuo47ch10hm6k" path="res://scenes/map/player_data.gd" id="2_vvrx0"]
 [ext_resource type="Script" uid="uid://digeas01f2rt3" path="res://scenes/map/ememies.gd" id="3_a2pkv"]
-[ext_resource type="Script" uid="uid://3fodkluid2m3" path="res://scenes/items/item.gd" id="4_mgs8m"]
-[ext_resource type="Script" uid="uid://b6gt3aeq548m7" path="res://scenes/items/inventory.gd" id="5_mrjnl"]
 [ext_resource type="Texture2D" uid="uid://lcb4wubx6v41" path="res://scenes/map/ground_tiles.png" id="5_vvrx0"]
 [ext_resource type="Script" uid="uid://j3rb317eafk8" path="res://scenes/map/ui/popup_texts.gd" id="6_jcaow"]
 [ext_resource type="Script" uid="uid://b1kop645sj582" path="res://scenes/map/camera_2d.gd" id="6_vvrx0"]
 [ext_resource type="PackedScene" uid="uid://ck20unmv2qqt8" path="res://scenes/map/ui/game_ui.tscn" id="8_sqgf4"]
 [ext_resource type="PackedScene" uid="uid://dn0wt01f478l1" path="res://scenes/items/item_pickup.tscn" id="10_b56te"]
 [ext_resource type="PackedScene" uid="uid://bnppmy2mom0w3" path="res://scenes/ememy/ememy_slime.tscn" id="10_mgs8m"]
-[ext_resource type="Resource" uid="uid://c7yiv8jbkdv2p" path="res://scenes/items/consumables/grape.tres" id="11_x2kg6"]
-
-[sub_resource type="Resource" id="Resource_rqo2c"]
-script = ExtResource("5_mrjnl")
-metadata/_custom_type_script = "uid://b6gt3aeq548m7"
+[ext_resource type="Script" uid="uid://deewp7dfg1y1l" path="res://scenes/bullet/bullet_type.gd" id="11_mgs8m"]
+[ext_resource type="Resource" uid="uid://dwjjhbmk5jnjs" path="res://scenes/bullet/types/piss.tres" id="12_cumk7"]
+[ext_resource type="Texture2D" uid="uid://dcp3kvp780ywc" path="res://scenes/bullet/white_circle.png" id="12_mrjnl"]
+[ext_resource type="Script" uid="uid://crcbabty388rr" path="res://scenes/items/weapons/weapon.gd" id="13_mgs8m"]
+[ext_resource type="Texture2D" uid="uid://djdirdlvma1co" path="res://assets/fruit.png" id="14_mrjnl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f17u5"]
 texture = ExtResource("5_vvrx0")
@@ -69,6 +67,43 @@ _data = {
 }
 point_count = 5
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_y5nh3"]
+radius = 1.0
+
+[sub_resource type="Resource" id="Resource_rqo2c"]
+script = ExtResource("11_mgs8m")
+base_damage = 1
+base_speed = 500
+texture = ExtResource("12_mrjnl")
+self_modulate = Color(0.67924607, 0, 0.5978129, 1)
+collision_shape = SubResource("CircleShape2D_y5nh3")
+metadata/_custom_type_script = "uid://deewp7dfg1y1l"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqo2c"]
+atlas = ExtResource("14_mrjnl")
+region = Rect2(34, 33, 11, 15)
+
+[sub_resource type="Resource" id="Resource_mgs8m"]
+script = ExtResource("13_mgs8m")
+base_bullet_type = SubResource("Resource_rqo2c")
+fire_rate = 20.0
+damage_modifer = 10
+speed_modifer = -200
+name = &"GrapeGun"
+texture = SubResource("AtlasTexture_rqo2c")
+metadata/_custom_type_script = "uid://crcbabty388rr"
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_mrjnl"]
+size = Vector2(256, 256)
+
+[sub_resource type="Resource" id="Resource_mrjnl"]
+script = ExtResource("13_mgs8m")
+base_bullet_type = ExtResource("12_cumk7")
+fire_rate = 10.0
+name = &"uhhhh"
+texture = SubResource("PlaceholderTexture2D_mrjnl")
+metadata/_custom_type_script = "uid://crcbabty388rr"
+
 [sub_resource type="Environment" id="Environment_ph54e"]
 background_mode = 3
 tonemap_mode = 1
@@ -88,7 +123,6 @@ player = NodePath("../Player")
 
 [node name="PlayerData" type="Node" parent="."]
 script = ExtResource("2_vvrx0")
-inventory = SubResource("Resource_rqo2c")
 
 [node name="Player" parent="." instance=ExtResource("1_sxf4j")]
 z_index = 1
@@ -146,7 +180,11 @@ script = ExtResource("6_jcaow")
 
 [node name="ItemPickup" parent="Pickups" instance=ExtResource("10_b56te")]
 position = Vector2(61, 1)
-_current_item = ExtResource("11_x2kg6")
+_current_item = SubResource("Resource_mgs8m")
+
+[node name="ItemPickup2" parent="Pickups" instance=ExtResource("10_b56te")]
+position = Vector2(59, -29)
+_current_item = SubResource("Resource_mrjnl")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ph54e")

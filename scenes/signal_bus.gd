@@ -10,6 +10,8 @@ signal item_obtained(what: Item, through: Node)
 signal item_equipped(what: Item)
 signal item_used(what: Item)
 
+signal item_display_pressed(what: ItemDisplay, item: Item)
+
 signal score_changed(old: int, new: int)
 signal coins_changed(old: int, new: int)
 signal experience_changed(old: int, new: int)

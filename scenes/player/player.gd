@@ -3,14 +3,12 @@ extends LivingCharacter
 
 @export var dash_curve: Curve
 @export var dash_curve_duration: float
-@export var default_bullet_type: BulletType
 
 var dash_curve_x: float
 
 @onready var dash_curve_duration_inverse = 1 / dash_curve_duration
 
 @onready var barrel: Marker2D = $Barrel
-@onready var shoot_cooldown: Timer = $ShootCooldown
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var invulnerability_period: Timer = $InvulnerabilityPeriod
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -43,11 +41,8 @@ func _physics_process(delta: float) -> void:
 
 	rotate_barrel(get_global_mouse_position())
 
-	if Input.is_action_pressed("shoot_bullet") and shoot_cooldown.is_stopped():
-		SignalBus.bullet_shot.emit(
-			self, barrel.global_position, barrel.position.angle(), _get_bullet_type()
-		)
-		shoot_cooldown.start()
+	if Input.is_action_pressed("shoot_bullet"):
+		inventory.wielding_weapon.fire(barrel.global_position, barrel.position.angle(), self)
 
 	if not invulnerability_period.is_stopped():
 		animated_sprite.play("hurt")
@@ -76,10 +71,6 @@ func rotate_barrel(pointing_to: Vector2) -> void:
 	barrel_indicator.rotation = Utils.lerped_look_at(
 		barrel_indicator.global_position, barrel_indicator.rotation, pointing_to, 0.3
 	)
-
-
-func _get_bullet_type() -> BulletType:
-	return default_bullet_type
 
 
 func _on_damage_dealt(info: Damage.Info) -> void:

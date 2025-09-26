@@ -103,3 +103,7 @@ func _toggle_inventory_screen() -> void:
 
 func update_inventory(inventory: Inventory, page: int) -> void:
 	inventory_ui.update_inventory(inventory, page)
+
+
+func get_selected_items() -> Array[Item]:
+	return inventory_ui.get_selected_items()
