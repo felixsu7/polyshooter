@@ -1,17 +1,9 @@
 extends Node
 
-const BulletScene = preload("res://scenes/bullet/bullet.tscn")
-@onready var player: Player = $"../Player"
+
+func _ready() -> void:
+	SignalBus.bullet_shot.connect(_on_bullet_shot)
 
 
-func _on_player_shoot_bullet(pos: Vector2, rotation: float, type: Bullet.Type) -> void:
-	var bullet := BulletScene.instantiate() as Bullet
-	bullet.position = pos
-	bullet.rotation = rotation
-	bullet.shooter = player
-
-	bullet.damage_amount = player.attack_stat
-	bullet.damage_type = Damage.Type.PHYSICAL
-	bullet.speed = 500
-
-	add_child(bullet)
+func _on_bullet_shot(who: LivingCharacter, pos: Vector2, rotation: float, type: BulletType) -> void:
+	add_child(Bullet.summon(type, pos, rotation, who))

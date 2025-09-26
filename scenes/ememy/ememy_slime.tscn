@@ -1,6 +1,6 @@
-[gd_scene load_steps=22 format=3 uid="uid://bnppmy2mom0w3"]
+[gd_scene load_steps=21 format=3 uid="uid://bnppmy2mom0w3"]
 
-[ext_resource type="Script" uid="uid://cigk5nkwnqsal" path="res://scenes/ememy/ememy.gd" id="1_c3f87"]
+[ext_resource type="Script" uid="uid://cigk5nkwnqsal" path="res://scenes/ememy/ememy_slime.gd" id="1_c3f87"]
 [ext_resource type="Texture2D" uid="uid://6drlesvjetko" path="res://scenes/ememy/slime_purple.png" id="2_t46rm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t46rm"]
@@ -141,13 +141,14 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8negd"]
 size = Vector2(14, 11.75)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_t46rm"]
-size = Vector2(6, 4)
-
 [node name="Ememy" type="CharacterBody2D" groups=["ememy"]]
 collision_layer = 4
 motion_mode = 1
 script = ExtResource("1_c3f87")
+max_health = 10
+attack_stat = 1
+defense_stat = 1
+movement_speed = 500
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.4, 0.4)
@@ -181,8 +182,9 @@ wait_time = 2.0
 one_shot = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 3)
-shape = SubResource("RectangleShape2D_t46rm")
+position = Vector2(0, 2.3500001)
+scale = Vector2(0.4, 0.4)
+shape = SubResource("RectangleShape2D_8negd")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="timeout" from="CollisionRecheckTimer" to="." method="_on_collision_recheck_timer_timeout"]

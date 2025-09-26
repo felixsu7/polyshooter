@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://cfd5fksrv8gy0"
-path="res://.godot/imported/monogram.ttf-8310b04578b3a035dcf82be9c901f1f9.fontdata"
+path="res://.godot/imported/monogram.ttf-ef0634fea9e6080f95d017010f393fe1.fontdata"
 
 [deps]
 
-source_file="res://assets/monogram.ttf"
-dest_files=["res://.godot/imported/monogram.ttf-8310b04578b3a035dcf82be9c901f1f9.fontdata"]
+source_file="res://scenes/menus/monogram.ttf"
+dest_files=["res://.godot/imported/monogram.ttf-ef0634fea9e6080f95d017010f393fe1.fontdata"]
 
 [params]
 

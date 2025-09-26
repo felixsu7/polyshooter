@@ -1,7 +1,7 @@
 [gd_scene load_steps=12 format=3 uid="uid://ck20unmv2qqt8"]
 
 [ext_resource type="Script" uid="uid://c8lx6tk6yn2t0" path="res://scenes/map/ui/game_ui.gd" id="1_mo5of"]
-[ext_resource type="FontFile" uid="uid://cfd5fksrv8gy0" path="res://assets/monogram.ttf" id="1_r8nms"]
+[ext_resource type="FontFile" uid="uid://cfd5fksrv8gy0" path="res://scenes/menus/monogram.ttf" id="1_r8nms"]
 [ext_resource type="Texture2D" uid="uid://da83ak0jq8weo" path="res://scenes/items/inventory_background.png" id="3_lllyw"]
 [ext_resource type="Script" uid="uid://dj1l3hhc84qpi" path="res://scenes/map/ui/inventory.gd" id="3_wao26"]
 [ext_resource type="PackedScene" uid="uid://dkbk2d35ue1op" path="res://scenes/items/item_display.tscn" id="4_8bwrs"]
@@ -23,8 +23,14 @@ bg_color = Color(0.33333334, 0.33333334, 0.93333334, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apb20"]
 bg_color = Color(0.26711738, 0.26711738, 0.26711738, 0.5)
 
-[node name="GameUI" type="CanvasLayer"]
+[node name="GameUI" type="CanvasLayer" node_paths=PackedStringArray("player_healthbar", "experience_bar", "coins_label", "level_label", "lost_screen", "inventory_ui")]
 script = ExtResource("1_mo5of")
+player_healthbar = NodePath("PlayerHealthbar")
+experience_bar = NodePath("ExperienceBar")
+coins_label = NodePath("CoinsLabel")
+level_label = NodePath("ExperienceBar/LevelLabel")
+lost_screen = NodePath("LostScreen")
+inventory_ui = NodePath("Inventory")
 
 [node name="PlayerHealthbar" type="ProgressBar" parent="."]
 texture_filter = 1

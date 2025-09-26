@@ -12,8 +12,8 @@ var currently_dying: bool
 
 func _ready() -> void:
 	health = max_health
-	Damage.damage_dealt.connect(_on_damage_dealt)
-	Damage.damage_taken.connect(_on_damage_taken)
+	SignalBus.damage_dealt.connect(_on_damage_dealt)
+	SignalBus.damage_taken.connect(_on_damage_taken)
 
 
 func calculate_damage(info: Damage.Info) -> int:
@@ -29,7 +29,7 @@ func _on_damage_dealt(info: Damage.Info) -> void:
 
 	var calculated_damage = calculate_damage(info)
 	health -= calculated_damage
-	Damage.damage_taken.emit(calculated_damage, info)
+	SignalBus.damage_taken.emit(calculated_damage, info)
 
 	if health <= 0:
 		die(info)
@@ -40,5 +40,5 @@ func _on_damage_taken(amount: int, original: Damage.Info) -> void:
 
 
 func die(from: Damage.Info) -> void:
-	Damage.character_died.emit(self, from)
+	SignalBus.character_died.emit(self, from)
 	queue_free()

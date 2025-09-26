@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://c1ftt8ntinl8y"]
 
-[ext_resource type="FontFile" uid="uid://cfd5fksrv8gy0" path="res://assets/monogram.ttf" id="1_xqga4"]
+[ext_resource type="FontFile" uid="uid://cfd5fksrv8gy0" path="res://scenes/menus/monogram.ttf" id="1_xqga4"]
 [ext_resource type="Script" uid="uid://d30ksfgfir43k" path="res://scenes/menus/start_button.gd" id="2_ovrgc"]
 
 [node name="MainMenu" type="AspectRatioContainer"]

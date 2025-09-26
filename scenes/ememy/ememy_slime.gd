@@ -11,6 +11,11 @@ var direction: Vector2
 @onready var before_actual_death_timer: Timer = $BeforeActualDeathTimer
 
 
+func _ready() -> void:
+	super()
+	SignalBus.ai_directive_given.connect(_on_ai_directive_given)
+
+
 func _physics_process(delta: float) -> void:
 	if not before_active_timer.is_stopped() or currently_dying:
 		return
@@ -22,7 +27,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
-func _on_ai_update(player_pos: Vector2) -> void:
+func _on_ai_directive_given(player_pos: Vector2) -> void:
 	if not before_active_timer.is_stopped() or currently_dying:
 		return
 
@@ -55,7 +60,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		info.amount = attack_stat
 		info.type = Damage.Type.PHYSICAL
 
-		Damage.damage_dealt.emit(info)
+		SignalBus.damage_dealt.emit(info)
 		collision_recheck_timer.start()
 
 

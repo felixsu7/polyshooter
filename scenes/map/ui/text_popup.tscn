@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://duym650sucur1"]
+[gd_scene load_steps=6 format=3 uid="uid://duym650sucur1"]
 
-[ext_resource type="FontFile" uid="uid://cfd5fksrv8gy0" path="res://assets/monogram.ttf" id="1_7igfd"]
+[ext_resource type="FontFile" uid="uid://cfd5fksrv8gy0" path="res://scenes/menus/monogram.ttf" id="1_7igfd"]
+[ext_resource type="Script" uid="uid://cnje0w5gv87fm" path="res://scenes/map/ui/text_popup.gd" id="1_s8twa"]
 
 [sub_resource type="Animation" id="Animation_rsa1h"]
 loop_mode = 1
@@ -91,6 +92,7 @@ _data = {
 }
 
 [node name="TextPopup" type="Node2D"]
+script = ExtResource("1_s8twa")
 
 [node name="Label" type="Label" parent="."]
 z_index = 5

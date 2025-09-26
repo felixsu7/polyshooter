@@ -1,10 +1,9 @@
 class_name Player
 extends LivingCharacter
 
-signal shoot_bullet(pos: Vector2, rotation: float, type: Bullet.Type)
-
 @export var dash_curve: Curve
 @export var dash_curve_duration: float
+@export var default_bullet_type: BulletType
 
 var dash_curve_x: float
 
@@ -45,7 +44,9 @@ func _physics_process(delta: float) -> void:
 	rotate_barrel(get_global_mouse_position())
 
 	if Input.is_action_pressed("shoot_bullet") and shoot_cooldown.is_stopped():
-		shoot_bullet.emit(barrel.global_position, barrel.position.angle(), Bullet.Type.NORMAL)
+		SignalBus.bullet_shot.emit(
+			self, barrel.global_position, barrel.position.angle(), _get_bullet_type()
+		)
 		shoot_cooldown.start()
 
 	if not invulnerability_period.is_stopped():
@@ -75,6 +76,10 @@ func rotate_barrel(pointing_to: Vector2) -> void:
 	barrel_indicator.rotation = Utils.lerped_look_at(
 		barrel_indicator.global_position, barrel_indicator.rotation, pointing_to, 0.3
 	)
+
+
+func _get_bullet_type() -> BulletType:
+	return default_bullet_type
 
 
 func _on_damage_dealt(info: Damage.Info) -> void:

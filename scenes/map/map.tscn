@@ -1,6 +1,5 @@
-[gd_scene load_steps=20 format=4 uid="uid://cey3c7kxxswh6"]
+[gd_scene load_steps=19 format=4 uid="uid://cey3c7kxxswh6"]
 
-[ext_resource type="Script" uid="uid://bi4ihup1rpfal" path="res://scenes/map/map.gd" id="1_fcby6"]
 [ext_resource type="PackedScene" uid="uid://deard4bptdqcb" path="res://scenes/player/player.tscn" id="1_sxf4j"]
 [ext_resource type="Script" uid="uid://yswexubvrpvu" path="res://scenes/map/bullets.gd" id="2_a2pkv"]
 [ext_resource type="Script" uid="uid://cuo47ch10hm6k" path="res://scenes/map/player_data.gd" id="2_vvrx0"]
@@ -12,7 +11,7 @@
 [ext_resource type="Script" uid="uid://b1kop645sj582" path="res://scenes/map/camera_2d.gd" id="6_vvrx0"]
 [ext_resource type="PackedScene" uid="uid://ck20unmv2qqt8" path="res://scenes/map/ui/game_ui.tscn" id="8_sqgf4"]
 [ext_resource type="PackedScene" uid="uid://dn0wt01f478l1" path="res://scenes/items/item_pickup.tscn" id="10_b56te"]
-[ext_resource type="Script" uid="uid://cyckvjo41dy8n" path="res://scenes/map/pickups.gd" id="10_x2kg6"]
+[ext_resource type="PackedScene" uid="uid://bnppmy2mom0w3" path="res://scenes/ememy/ememy_slime.tscn" id="10_mgs8m"]
 [ext_resource type="Resource" uid="uid://c7yiv8jbkdv2p" path="res://scenes/items/consumables/grape.tres" id="11_x2kg6"]
 
 [sub_resource type="Resource" id="Resource_rqo2c"]
@@ -80,10 +79,12 @@ glow_bloom = 0.4
 glow_hdr_threshold = 0.0
 
 [node name="Map" type="Node"]
-script = ExtResource("1_fcby6")
-camera_shake_strength_scaler = 10.0
 
-[node name="GameUI" parent="." instance=ExtResource("8_sqgf4")]
+[node name="GameUI" parent="." node_paths=PackedStringArray("camera", "player") instance=ExtResource("8_sqgf4")]
+camera_shake_magnitude = 10.0
+camera_shake_period = 0.2
+camera = NodePath("../Camera2D")
+player = NodePath("../Player")
 
 [node name="PlayerData" type="Node" parent="."]
 script = ExtResource("2_vvrx0")
@@ -112,17 +113,22 @@ script = ExtResource("2_a2pkv")
 
 [node name="Ememies" type="Node" parent="."]
 script = ExtResource("3_a2pkv")
-default_max_health = 5
-default_speed = 500.0
-default_scale = 1.0
-default_damage = 1
-default_max_health_max_multiplier = 3.0
-default_speed_max_multiplier = 5.0
-default_scale_max_multiplier = 3.0
-default_damage_max_multiplier = 2.5
+EmemyScene = ExtResource("10_mgs8m")
+min_spawn_time = 1.0
+max_spawn_time = 5.0
+min_health_scaler = 1.0
+max_health_scaler = 2.0
+min_attack_scaler = 1.0
+max_attack_scaler = 2.0
+min_defense_scaler = 1.0
+max_defense_scaler = 2.0
+min_scale_scaler = 1.0
+max_scale_scaler = 5.0
+min_speed_scaler = 1.0
+max_speed_scaler = 5.0
 
 [node name="SpawnTimer" type="Timer" parent="Ememies"]
-wait_time = 5.0
+one_shot = true
 autostart = true
 
 [node name="MobSpawner" type="Path2D" parent="Ememies"]
@@ -137,20 +143,13 @@ position = Vector2(-492.99805, -239.99805)
 script = ExtResource("6_jcaow")
 
 [node name="Pickups" type="Node" parent="."]
-script = ExtResource("10_x2kg6")
 
 [node name="ItemPickup" parent="Pickups" instance=ExtResource("10_b56te")]
 position = Vector2(61, 1)
-item = ExtResource("11_x2kg6")
+_current_item = ExtResource("11_x2kg6")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ph54e")
 
-[connection signal="coins_changed" from="PlayerData" to="PlayerData" method="_on_coins_changed"]
-[connection signal="experience_changed" from="PlayerData" to="PlayerData" method="_on_experience_changed"]
-[connection signal="level_changed" from="PlayerData" to="PlayerData" method="_on_level_changed"]
-[connection signal="shoot_bullet" from="Player" to="Bullets" method="_on_player_shoot_bullet"]
 [connection signal="child_entered_tree" from="Ememies" to="Ememies" method="_on_child_entered_tree"]
 [connection signal="timeout" from="Ememies/SpawnTimer" to="Ememies" method="_on_spawn_timer_timeout"]
-[connection signal="child_entered_tree" from="Pickups" to="Pickups" method="_on_child_entered_tree"]
-[connection signal="item_picked_up" from="Pickups" to="PlayerData" method="_on_pickups_item_picked_up"]

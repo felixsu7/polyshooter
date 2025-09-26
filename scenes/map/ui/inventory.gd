@@ -5,8 +5,8 @@ extends Control
 
 
 func update_inventory(inventory: Inventory, page: int) -> void:
-	for d in item_displays:
-		d.item = null
+	for display in item_displays:
+		display.update_item(null)
 
 	if inventory == null:
 		return
@@ -17,5 +17,5 @@ func update_inventory(inventory: Inventory, page: int) -> void:
 		if inv_index >= inventory.items.size():
 			break
 
-		display.item = inventory.items[inv_index]
+		display.update_item(inventory.items[inv_index])
 		i += 1

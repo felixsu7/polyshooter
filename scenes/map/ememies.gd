@@ -1,42 +1,44 @@
 extends Node
 
-signal ai_process(player_pos: Vector2)
-
-const EmemySlimeScene := preload("res://scenes/ememy/ememy.tscn")
-
-@export var default_max_health: int
-@export var default_speed: float
-@export var default_scale: float
-@export var default_damage: int
-@export var default_max_health_max_multiplier: float
-@export var default_speed_max_multiplier: float
-@export var default_scale_max_multiplier: float
-@export var default_damage_max_multiplier: float
+@export var EmemyScene: PackedScene
+@export var min_spawn_time: float
+@export var max_spawn_time: float
+@export var min_health_scaler: float
+@export var max_health_scaler: float
+@export var min_attack_scaler: float
+@export var max_attack_scaler: float
+@export var min_defense_scaler: float
+@export var max_defense_scaler: float
+@export var min_scale_scaler: float
+@export var max_scale_scaler: float
+@export var min_speed_scaler: float
+@export var max_speed_scaler: float
 
 @onready var player: Player = $"../Player"
 @onready var mob_spawn_location: PathFollow2D = $"./MobSpawner/MobSpawnLocation"
+@onready var spawn_timer: Timer = $SpawnTimer
 
 
 func _physics_process(delta: float) -> void:
 	if player != null:
-		ai_process.emit(player.global_position)
-
-
-func _on_child_entered_tree(node: Node) -> void:
-	if node.is_in_group("ememy"):
-		ai_process.connect(node._on_ai_update)
+		SignalBus.ai_directive_given.emit(player.global_position)
 
 
 func _on_spawn_timer_timeout() -> void:
-	var ememy := EmemySlimeScene.instantiate() as EmemySlime
+	var ememy := EmemyScene.instantiate() as LivingCharacter
 	mob_spawn_location.progress_ratio = randf()
+	add_child(spawn_ememy(EmemyScene, mob_spawn_location.global_position))
+	spawn_timer.wait_time = randf_range(min_spawn_time, max_spawn_time)
+	spawn_timer.start()
 
-	ememy.position = mob_spawn_location.global_position
-	ememy.max_health = default_max_health * randf_range(1.0, default_max_health_max_multiplier)
-	ememy.movement_speed = default_speed * randf_range(1.0, default_speed_max_multiplier)
-	ememy.scale = (
-		Vector2(default_scale, default_scale) * randf_range(1.0, default_scale_max_multiplier)
-	)
-	ememy.attack_stat = int(default_damage * randf_range(1.0, default_damage_max_multiplier))
 
-	add_child(ememy)
+func spawn_ememy(scene: PackedScene, where: Vector2) -> LivingCharacter:
+	var ememy := scene.instantiate() as LivingCharacter
+	ememy.global_position = where
+	ememy.max_health *= randf_range(min_health_scaler, max_health_scaler)
+	ememy.attack_stat *= randf_range(min_attack_scaler, max_attack_scaler)
+	ememy.defense_stat *= randf_range(min_defense_scaler, max_defense_scaler)
+	ememy.scale *= randf_range(min_scale_scaler, max_scale_scaler)
+	ememy.movement_speed *= randf_range(min_speed_scaler, max_speed_scaler)
+
+	return ememy
