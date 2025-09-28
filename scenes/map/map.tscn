@@ -1,5 +1,6 @@
-[gd_scene load_steps=26 format=4 uid="uid://cey3c7kxxswh6"]
+[gd_scene load_steps=23 format=4 uid="uid://cey3c7kxxswh6"]
 
+[ext_resource type="PackedScene" uid="uid://dujaoymqbu40c" path="res://scenes/map/game_ui.tscn" id="1_mgs8m"]
 [ext_resource type="PackedScene" uid="uid://deard4bptdqcb" path="res://scenes/player/player.tscn" id="1_sxf4j"]
 [ext_resource type="Script" uid="uid://yswexubvrpvu" path="res://scenes/map/bullets.gd" id="2_a2pkv"]
 [ext_resource type="Script" uid="uid://cuo47ch10hm6k" path="res://scenes/map/player_data.gd" id="2_vvrx0"]
@@ -7,14 +8,13 @@
 [ext_resource type="Texture2D" uid="uid://lcb4wubx6v41" path="res://scenes/map/ground_tiles.png" id="5_vvrx0"]
 [ext_resource type="Script" uid="uid://j3rb317eafk8" path="res://scenes/map/ui/popup_texts.gd" id="6_jcaow"]
 [ext_resource type="Script" uid="uid://b1kop645sj582" path="res://scenes/map/camera_2d.gd" id="6_vvrx0"]
-[ext_resource type="PackedScene" uid="uid://ck20unmv2qqt8" path="res://scenes/map/ui/game_ui.tscn" id="8_sqgf4"]
 [ext_resource type="PackedScene" uid="uid://dn0wt01f478l1" path="res://scenes/items/item_pickup.tscn" id="10_b56te"]
 [ext_resource type="PackedScene" uid="uid://bnppmy2mom0w3" path="res://scenes/ememy/ememy_slime.tscn" id="10_mgs8m"]
-[ext_resource type="Script" uid="uid://deewp7dfg1y1l" path="res://scenes/bullet/bullet_type.gd" id="11_mgs8m"]
+[ext_resource type="Resource" uid="uid://d1jgti0ur1f8h" path="res://scenes/bullet/types/default.tres" id="11_mgs8m"]
 [ext_resource type="Resource" uid="uid://dwjjhbmk5jnjs" path="res://scenes/bullet/types/piss.tres" id="12_cumk7"]
-[ext_resource type="Texture2D" uid="uid://dcp3kvp780ywc" path="res://scenes/bullet/white_circle.png" id="12_mrjnl"]
 [ext_resource type="Script" uid="uid://crcbabty388rr" path="res://scenes/items/weapons/weapon.gd" id="13_mgs8m"]
 [ext_resource type="Texture2D" uid="uid://djdirdlvma1co" path="res://assets/fruit.png" id="14_mrjnl"]
+[ext_resource type="Resource" uid="uid://dfgj0lo7gddsl" path="res://scenes/items/weapons/shotgun.tres" id="14_rqo2c"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f17u5"]
 texture = ExtResource("5_vvrx0")
@@ -67,25 +67,13 @@ _data = {
 }
 point_count = 5
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_y5nh3"]
-radius = 1.0
-
-[sub_resource type="Resource" id="Resource_rqo2c"]
-script = ExtResource("11_mgs8m")
-base_damage = 1
-base_speed = 500
-texture = ExtResource("12_mrjnl")
-self_modulate = Color(0.67924607, 0, 0.5978129, 1)
-collision_shape = SubResource("CircleShape2D_y5nh3")
-metadata/_custom_type_script = "uid://deewp7dfg1y1l"
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_rqo2c"]
 atlas = ExtResource("14_mrjnl")
 region = Rect2(34, 33, 11, 15)
 
 [sub_resource type="Resource" id="Resource_mgs8m"]
 script = ExtResource("13_mgs8m")
-base_bullet_type = SubResource("Resource_rqo2c")
+base_bullet_type = ExtResource("11_mgs8m")
 fire_rate = 20.0
 damage_modifer = 10
 speed_modifer = -200
@@ -104,25 +92,11 @@ name = &"uhhhh"
 texture = SubResource("PlaceholderTexture2D_mrjnl")
 metadata/_custom_type_script = "uid://crcbabty388rr"
 
-[sub_resource type="Environment" id="Environment_ph54e"]
-background_mode = 3
-tonemap_mode = 1
-tonemap_white = 1.5
-glow_enabled = true
-glow_intensity = 0.7
-glow_bloom = 0.4
-glow_hdr_threshold = 0.0
-
 [node name="Map" type="Node"]
 
-[node name="GameUI" parent="." node_paths=PackedStringArray("camera", "player") instance=ExtResource("8_sqgf4")]
-camera_shake_magnitude = 10.0
-camera_shake_period = 0.2
-camera = NodePath("../Camera2D")
-player = NodePath("../Player")
-
-[node name="PlayerData" type="Node" parent="."]
+[node name="PlayerData" type="Node" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("2_vvrx0")
+player = NodePath("../Player")
 
 [node name="Player" parent="." instance=ExtResource("1_sxf4j")]
 z_index = 1
@@ -148,8 +122,8 @@ script = ExtResource("2_a2pkv")
 [node name="Ememies" type="Node" parent="."]
 script = ExtResource("3_a2pkv")
 EmemyScene = ExtResource("10_mgs8m")
-min_spawn_time = 1.0
-max_spawn_time = 5.0
+min_spawn_time = 0.1
+max_spawn_time = 1.0
 min_health_scaler = 1.0
 max_health_scaler = 2.0
 min_attack_scaler = 1.0
@@ -183,11 +157,19 @@ position = Vector2(61, 1)
 _current_item = SubResource("Resource_mgs8m")
 
 [node name="ItemPickup2" parent="Pickups" instance=ExtResource("10_b56te")]
+visible = false
 position = Vector2(59, -29)
 _current_item = SubResource("Resource_mrjnl")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_ph54e")
+[node name="ItemPickup3" parent="Pickups" instance=ExtResource("10_b56te")]
+position = Vector2(0, -18)
+_current_item = ExtResource("14_rqo2c")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="GameUI" parent="CanvasLayer" node_paths=PackedStringArray("camera", "player") instance=ExtResource("1_mgs8m")]
+camera = NodePath("../../Camera2D")
+player = NodePath("../../Player")
 
 [connection signal="child_entered_tree" from="Ememies" to="Ememies" method="_on_child_entered_tree"]
 [connection signal="timeout" from="Ememies/SpawnTimer" to="Ememies" method="_on_spawn_timer_timeout"]

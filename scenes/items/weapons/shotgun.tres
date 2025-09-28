@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SpreadItemWeapon" load_steps=5 format=3 uid="uid://dfgj0lo7gddsl"]
+
+[ext_resource type="Resource" uid="uid://d1jgti0ur1f8h" path="res://scenes/bullet/types/default.tres" id="1_iawwr"]
+[ext_resource type="Script" uid="uid://8mj2ng35pra0" path="res://scenes/items/weapons/spread.gd" id="1_mphbl"]
+
+[sub_resource type="Gradient" id="Gradient_ce0gy"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7be1p"]
+gradient = SubResource("Gradient_ce0gy")
+
+[resource]
+script = ExtResource("1_mphbl")
+spread_angle = 0.3
+amount_per_shot = 10
+base_bullet_type = ExtResource("1_iawwr")
+fire_rate = 20.0
+damage_modifer = 5
+speed_modifer = 10
+name = &"Shotgun"
+texture = SubResource("GradientTexture1D_7be1p")
+metadata/_custom_type_script = "uid://8mj2ng35pra0"

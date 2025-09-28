@@ -1,27 +1,19 @@
 class_name PlayerData
 extends Node
 
+@export var player: Player
+
 var score: int
 var highest_score: int
 var coins: int
 var experience: int
 var level: int = 1
 
-@onready var game_ui: GameUI = $"../GameUI"
-@onready var camera: Camera2D = $"../Camera2D"
-@onready var player: Player = $"../Player"
-
 
 func _ready() -> void:
 	SignalBus.character_died.connect(_on_character_died)
-	SignalBus.damage_taken.connect(_on_damage_taken)
 	SignalBus.item_obtained.connect(_on_item_obtained)
 	SignalBus.item_display_pressed.connect(_on_item_display_pressed)
-
-
-func _on_damage_taken(amount: int, original: Damage.Info) -> void:
-	if original.target is Player and original.target.health <= 0:
-		camera.shake(50, 0.5)
 
 
 func _on_character_died(who: LivingCharacter, from: Damage.Info):
@@ -30,8 +22,9 @@ func _on_character_died(who: LivingCharacter, from: Damage.Info):
 
 
 func _on_item_obtained(what: Item, through: Node) -> void:
+	# TODO FIXME somehow make sure this happens first before the ui
+	# rearranging the scene tree fixes this though
 	player.inventory.items.append(what)
-	game_ui.update_inventory(player.inventory, 0)
 
 
 func _ememy_died(who: LivingCharacter, from: Damage.Info) -> void:

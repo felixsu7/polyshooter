@@ -1,5 +1,5 @@
 class_name GameUI
-extends CanvasLayer
+extends Control
 
 @export var player_healthbar: ProgressBar
 @export var experience_bar: ProgressBar
@@ -14,8 +14,13 @@ extends CanvasLayer
 
 
 func _ready() -> void:
-	await player.ready
+	if not player.is_node_ready():
+		await player.ready
 	_update_player_healthbar(player.max_health, player.health)
+	inventory_ui.tracking_inventory = player.inventory
+	inventory_ui._update()
+
+	SignalBus.damage_taken.connect(_on_damage_taken)
 	SignalBus.character_died.connect(_on_character_died)
 	SignalBus.damage_dealt.connect(_on_damage_dealt)
 	SignalBus.coins_changed.connect(_on_coins_changed)
@@ -30,6 +35,11 @@ func _input(event: InputEvent) -> void:
 		camera.zoom *= 1.1
 	if Input.is_action_just_pressed("debug_zoom_out"):
 		camera.zoom /= 1.1
+
+
+func _on_damage_taken(amount: int, original: Damage.Info) -> void:
+	if original.target is Player and original.target.health <= 0:
+		camera.shake(50, 0.5)
 
 
 func _on_character_died(who: LivingCharacter, from: Damage.Info) -> void:
@@ -99,11 +109,3 @@ func _update_level_label(level: int) -> void:
 
 func _toggle_inventory_screen() -> void:
 	inventory_ui.visible = !inventory_ui.visible
-
-
-func update_inventory(inventory: Inventory, page: int) -> void:
-	inventory_ui.update_inventory(inventory, page)
-
-
-func get_selected_items() -> Array[Item]:
-	return inventory_ui.get_selected_items()

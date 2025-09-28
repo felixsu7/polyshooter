@@ -1,0 +1,273 @@
+[gd_scene load_steps=14 format=3 uid="uid://dujaoymqbu40c"]
+
+[ext_resource type="Script" uid="uid://c8lx6tk6yn2t0" path="res://scenes/map/ui/game_ui.gd" id="1_hw116"]
+[ext_resource type="Theme" uid="uid://b8vvbgsfuwott" path="res://scenes/main_theme.tres" id="1_vukd5"]
+[ext_resource type="FontFile" uid="uid://cfd5fksrv8gy0" path="res://scenes/menus/monogram.ttf" id="2_4vh5p"]
+[ext_resource type="Script" uid="uid://dj1l3hhc84qpi" path="res://scenes/map/ui/inventory.gd" id="3_vukd5"]
+[ext_resource type="Texture2D" uid="uid://da83ak0jq8weo" path="res://scenes/items/inventory_background.png" id="4_8tl03"]
+[ext_resource type="PackedScene" uid="uid://dkbk2d35ue1op" path="res://scenes/items/item_display.tscn" id="5_ttjrw"]
+[ext_resource type="Texture2D" uid="uid://c83es7fg1b6f2" path="res://scenes/items/inventory_arrow.png" id="6_4vh5p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vvrx0"]
+bg_color = Color(0.14555588, 0.14555588, 0.14555582, 0.2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f17u5"]
+bg_color = Color(0.2, 0.93333334, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hw116"]
+bg_color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4vh5p"]
+bg_color = Color(0.33333334, 0.33333334, 0.93333334, 1)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_vg8xf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apb20"]
+bg_color = Color(0.26711738, 0.26711738, 0.26711738, 0.5)
+
+[node name="GameUI" type="Control" node_paths=PackedStringArray("player_healthbar", "experience_bar", "coins_label", "level_label", "lost_screen", "inventory_ui")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_vukd5")
+script = ExtResource("1_hw116")
+player_healthbar = NodePath("PlayerHealthbar")
+experience_bar = NodePath("ExperienceBar")
+coins_label = NodePath("CoinsLabel")
+level_label = NodePath("ExperienceBar/LevelLabel")
+lost_screen = NodePath("LostScreen")
+inventory_ui = NodePath("Inventory")
+camera_shake_magnitude = 10.0
+camera_shake_period = 0.2
+metadata/_edit_use_anchors_ = true
+
+[node name="PlayerHealthbar" type="ProgressBar" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 164.0
+offset_bottom = 17.0
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/background = SubResource("StyleBoxFlat_vvrx0")
+theme_override_styles/fill = SubResource("StyleBoxFlat_f17u5")
+
+[node name="CoinsLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 21.0
+offset_right = 135.0
+offset_bottom = 34.0
+theme_override_fonts/font = ExtResource("2_4vh5p")
+theme_override_font_sizes/font_size = 16
+text = "Coins: 0"
+
+[node name="ExperienceBar" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 22.0
+offset_right = 85.0
+offset_bottom = 34.0
+theme_override_styles/background = SubResource("StyleBoxFlat_hw116")
+theme_override_styles/fill = SubResource("StyleBoxFlat_4vh5p")
+show_percentage = false
+
+[node name="LevelLabel" type="Label" parent="ExperienceBar"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -6.5
+offset_right = 24.0
+offset_bottom = 6.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_4vh5p")
+theme_override_font_sizes/font_size = 16
+text = "Level: 1"
+
+[node name="LostScreen" type="AspectRatioContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+stretch_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="LostScreen"]
+self_modulate = Color(0.13335153, 0.13335153, 0.13335153, 0.4)
+z_index = 99
+texture_filter = 1
+layout_mode = 2
+texture = SubResource("CanvasTexture_vg8xf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LostScreen"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="LostScreen/VBoxContainer"]
+z_index = 100
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(18.892, 18.892, 18.892, 1)
+theme_override_fonts/font = ExtResource("2_4vh5p")
+theme_override_font_sizes/font_size = 32
+text = "You Lost!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TryAgainButton" type="Button" parent="LostScreen/VBoxContainer"]
+z_index = 100
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_4vh5p")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_apb20")
+text = "Try Again
+"
+
+[node name="ReturnMainMenuButton" type="Button" parent="LostScreen/VBoxContainer"]
+z_index = 100
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_4vh5p")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_apb20")
+text = "Return to 
+Main Menu"
+
+[node name="Inventory" type="Control" parent="." node_paths=PackedStringArray("item_displays")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_vukd5")
+item_displays = [NodePath("NinePatchRect/GridContainer/ItemDisplay1"), NodePath("NinePatchRect/GridContainer/ItemDisplay2"), NodePath("NinePatchRect/GridContainer/ItemDisplay3"), NodePath("NinePatchRect/GridContainer/ItemDisplay4"), NodePath("NinePatchRect/GridContainer/ItemDisplay5"), NodePath("NinePatchRect/GridContainer/ItemDisplay6"), NodePath("NinePatchRect/GridContainer/ItemDisplay7"), NodePath("NinePatchRect/GridContainer/ItemDisplay8"), NodePath("NinePatchRect/GridContainer/ItemDisplay9"), NodePath("NinePatchRect/GridContainer/ItemDisplay10"), NodePath("NinePatchRect/GridContainer/ItemDisplay11"), NodePath("NinePatchRect/GridContainer/ItemDisplay12"), NodePath("NinePatchRect/GridContainer/ItemDisplay13"), NodePath("NinePatchRect/GridContainer/ItemDisplay14"), NodePath("NinePatchRect/GridContainer/ItemDisplay15")]
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Inventory"]
+custom_minimum_size = Vector2(120, 67.5)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -33.75
+offset_right = 60.0
+offset_bottom = 33.75
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 8
+texture = ExtResource("4_8tl03")
+region_rect = Rect2(0, 0, 16, 16)
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="GridContainer" type="GridContainer" parent="Inventory/NinePatchRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -53.0
+offset_top = -31.0
+offset_right = 53.0
+offset_bottom = 31.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 5
+
+[node name="ItemDisplay1" parent="Inventory/NinePatchRect/GridContainer" instance=ExtResource("5_ttjrw")]
+layout_mode = 2
+
+[node name="ItemDisplay2" parent="Inventory/NinePatchRect/GridContainer" instance=ExtResource("5_ttjrw")]
+layout_mode = 2
+
+[node name="ItemDisplay3" parent="Inventory/NinePatchRect/GridContainer" instance=ExtResource("5_ttjrw")]
+layout_mode = 2
+
+[node name="ItemDisplay4" parent="Inventory/NinePatchRect/GridContainer" instance=ExtResource("5_ttjrw")]
+layout_mode = 2
+
+[node name="ItemDisplay5" parent="Inventory/NinePatchRect/GridContainer" instance=ExtResource("5_ttjrw")]
+layout_mode = 2
+
+[node name="ItemDisplay6" parent="Inventory/NinePatchRect/GridContainer" instance=ExtResource("5_ttjrw")]
+layout_mode = 2
+
+[node name="ItemDisplay7" parent="Inventory/NinePatchRect/GridContainer" instance=ExtResource("5_ttjrw")]
+layout_mode = 2
+
+[node name="ItemDisplay8" parent="Inventory/NinePatchRect/GridContainer" instance=ExtResource("5_ttjrw")]
+layout_mode = 2
+
+[node name="ItemDisplay9" parent="Inventory/NinePatchRect/GridContainer" instance=ExtResource("5_ttjrw")]
+layout_mode = 2
+
+[node name="ItemDisplay10" parent="Inventory/NinePatchRect/GridContainer" instance=ExtResource("5_ttjrw")]
+layout_mode = 2
+
+[node name="ItemDisplay11" parent="Inventory/NinePatchRect/GridContainer" instance=ExtResource("5_ttjrw")]
+layout_mode = 2
+
+[node name="ItemDisplay12" parent="Inventory/NinePatchRect/GridContainer" instance=ExtResource("5_ttjrw")]
+layout_mode = 2
+
+[node name="ItemDisplay13" parent="Inventory/NinePatchRect/GridContainer" instance=ExtResource("5_ttjrw")]
+layout_mode = 2
+
+[node name="ItemDisplay14" parent="Inventory/NinePatchRect/GridContainer" instance=ExtResource("5_ttjrw")]
+layout_mode = 2
+
+[node name="ItemDisplay15" parent="Inventory/NinePatchRect/GridContainer" instance=ExtResource("5_ttjrw")]
+layout_mode = 2
+
+[node name="LeftArrow" type="TextureButton" parent="Inventory/NinePatchRect"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 2.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 6.0
+grow_vertical = 2
+texture_normal = ExtResource("6_4vh5p")
+flip_h = true
+
+[node name="RightArrow" type="TextureButton" parent="Inventory/NinePatchRect"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -6.0
+offset_top = -6.0
+offset_right = -2.0
+offset_bottom = 6.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = ExtResource("6_4vh5p")
+
+[connection signal="pressed" from="Inventory/NinePatchRect/LeftArrow" to="Inventory" method="_on_left_arrow_pressed"]
+[connection signal="pressed" from="Inventory/NinePatchRect/RightArrow" to="Inventory" method="_on_right_arrow_pressed"]

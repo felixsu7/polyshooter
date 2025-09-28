@@ -7,7 +7,7 @@ extends Item
 @export var speed_modifer: int
 
 var bullet_type: BulletType
-var _last_fired: int
+var _last_fired: float
 
 
 func fire(where: Vector2, rotation: float, wielder: LivingCharacter) -> bool:
@@ -21,6 +21,12 @@ func fire(where: Vector2, rotation: float, wielder: LivingCharacter) -> bool:
 		bullet_type.base_damage += damage_modifer
 		bullet_type.base_speed += speed_modifer
 
-	SignalBus.bullet_shot.emit(wielder, where, rotation, bullet_type)
+	summon_bullet(wielder, where, rotation, bullet_type)
 	_last_fired = current_tick
 	return true
+
+
+func summon_bullet(
+	wielder: LivingCharacter, where: Vector2, rotation: float, bullet_type: BulletType
+) -> void:
+	SignalBus.bullet_shot.emit(wielder, where, rotation, bullet_type)

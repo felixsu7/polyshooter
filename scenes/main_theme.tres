@@ -1,0 +1,7 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://b8vvbgsfuwott"]
+
+[ext_resource type="FontFile" uid="uid://cfd5fksrv8gy0" path="res://scenes/menus/monogram.ttf" id="1_7h41l"]
+
+[resource]
+default_font = ExtResource("1_7h41l")
+default_font_size = 16

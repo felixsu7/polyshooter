@@ -19,6 +19,16 @@ extends Node
 @onready var spawn_timer: Timer = $SpawnTimer
 
 
+func _ready() -> void:
+	SignalBus.character_died.connect(_on_character_died)
+
+
+func _on_character_died(who: LivingCharacter, from: Damage.Info) -> void:
+	if who is not Player:
+		return
+	spawn_timer.stop()
+
+
 func _physics_process(delta: float) -> void:
 	if player != null:
 		SignalBus.ai_directive_given.emit(player.global_position)

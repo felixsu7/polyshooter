@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bdyv5i1hjyksn" path="res://scenes/items/item_pickup.gd" id="1_72j5x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nc1ct"]
+size = Vector2(16, 16)
 
 [node name="ItemPickup" type="Area2D"]
 collision_layer = 16

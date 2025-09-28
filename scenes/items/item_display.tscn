@@ -5,9 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://0ybsqsergq22" path="res://scenes/items/selected_item_display.png" id="3_rdhc7"]
 
 [node name="ItemDisplay" type="TextureButton"]
-anchors_preset = -1
-anchor_right = 0.05625
-anchor_bottom = 0.1
+clip_contents = true
+offset_right = 18.0
+offset_bottom = 18.0
 texture_normal = ExtResource("1_j54o7")
 script = ExtResource("2_0b1vy")
 selected_texture = ExtResource("3_rdhc7")
@@ -16,7 +16,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(9, 9)
-region_enabled = true
 region_rect = Rect2(0, 0, 16, 16)
 region_filter_clip_enabled = true
 
